@@ -423,8 +423,15 @@ function getMatrixProduct(m1, m2) {
  *    [    ,   ,    ]]
  *
  */
-function evaluateTicTacToePosition(/* position */) {
-  throw new Error('Not implemented');
+function evaluateTicTacToePosition(position) {
+  const lines = [
+    ...position,
+    ...[0, 1, 2].map((column) => position.map((row) => row[column])),
+    position.map((row, index) => row[index]),
+    position.map((row, index) => row[2 - index]),
+  ];
+  const winner = lines.find(([a, b, c]) => a !== undefined && a === b && b === c);
+  return winner && winner[0];
 }
 
 module.exports = {
