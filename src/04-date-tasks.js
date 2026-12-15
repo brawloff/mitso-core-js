@@ -121,8 +121,10 @@ function angleBetweenClockHands(date) {
  *    getDay(365, false) => "December, 31"
  *    getDay(366, true) => "December, 31"
  */
-function getDay(/* day, isLeap */) {
-  throw new Error('Not implemented');
+function getDay(day, isLeap) {
+  const date = new Date(Date.UTC(isLeap ? 2000 : 2001, 0, day));
+  const month = date.toLocaleString('en-US', { month: 'long', timeZone: 'UTC' });
+  return `${month}, ${date.getUTCDate()}`;
 }
 
 module.exports = {
