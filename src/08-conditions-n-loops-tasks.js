@@ -44,8 +44,10 @@ function getFizzBuzz(num) {
  *   5  => 120
  *   10 => 3628800
  */
-function getFactorial(/* n */) {
-  throw new Error('Not implemented');
+function getFactorial(n) {
+  let product = 1;
+  for (let value = 2; value <= n; value += 1) product *= value;
+  return product;
 }
 
 /**
