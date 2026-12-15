@@ -113,33 +113,81 @@ function fromJSON(proto, json) {
  *  For more examples see unit tests.
  */
 
+class Selector {
+  constructor(text = '', rank = -1) {
+    this.text = text;
+    this.rank = rank;
+  }
+
+  append(text, rank) {
+    if (rank < this.rank) {
+      throw new Error(
+        'Selector parts should be arranged in the following order: '
+        + 'element, id, class, attribute, pseudo-class, pseudo-element',
+      );
+    }
+    if (rank === this.rank && [0, 1, 5].includes(rank)) {
+      throw new Error('Element, id and pseudo-element should not occur more then one time inside the selector');
+    }
+    return new Selector(this.text + text, rank);
+  }
+
+  element(value) {
+    return this.append(value, 0);
+  }
+
+  id(value) {
+    return this.append(`#${value}`, 1);
+  }
+
+  class(value) {
+    return this.append(`.${value}`, 2);
+  }
+
+  attr(value) {
+    return this.append(`[${value}]`, 3);
+  }
+
+  pseudoClass(value) {
+    return this.append(`:${value}`, 4);
+  }
+
+  pseudoElement(value) {
+    return this.append(`::${value}`, 5);
+  }
+
+  stringify() {
+    return this.text;
+  }
+}
+
 const cssSelectorBuilder = {
-  element(/* value */) {
-    throw new Error('Not implemented');
+  element(value) {
+    return new Selector().element(value);
   },
 
-  id(/* value */) {
-    throw new Error('Not implemented');
+  id(value) {
+    return new Selector().id(value);
   },
 
-  class(/* value */) {
-    throw new Error('Not implemented');
+  class(value) {
+    return new Selector().class(value);
   },
 
-  attr(/* value */) {
-    throw new Error('Not implemented');
+  attr(value) {
+    return new Selector().attr(value);
   },
 
-  pseudoClass(/* value */) {
-    throw new Error('Not implemented');
+  pseudoClass(value) {
+    return new Selector().pseudoClass(value);
   },
 
-  pseudoElement(/* value */) {
-    throw new Error('Not implemented');
+  pseudoElement(value) {
+    return new Selector().pseudoElement(value);
   },
 
-  combine(/* selector1, combinator, selector2 */) {
-    throw new Error('Not implemented');
+  combine(selector1, combinator, selector2) {
+    return new Selector(`${selector1.stringify()} ${combinator} ${selector2.stringify()}`);
   },
 };
 
