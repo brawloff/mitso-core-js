@@ -562,8 +562,10 @@ function getElementByIndexes(arr, indexes) {
  *   [ 1, 2, 3, 4, 5, 6, 7, 8 ]   =>  [ 5, 6, 7, 8, 1, 2, 3, 4 ]
  *
  */
-function swapHeadAndTail(/* arr */) {
-  throw new Error('Not implemented');
+function swapHeadAndTail(arr) {
+  const headSize = Math.floor(arr.length / 2);
+  const tailStart = Math.ceil(arr.length / 2);
+  return arr.slice(tailStart).concat(arr.slice(headSize, tailStart), arr.slice(0, headSize));
 }
 
 module.exports = {
