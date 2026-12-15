@@ -97,8 +97,10 @@ function timeSpanToString(startDate, endDate) {
  *    Date.UTC(2016,3,5,18, 0) => Math.PI
  *    Date.UTC(2016,3,5,21, 0) => Math.PI/2
  */
-function angleBetweenClockHands(/* date */) {
-  throw new Error('Not implemented');
+function angleBetweenClockHands(date) {
+  const minutes = date.getUTCMinutes();
+  const difference = Math.abs((date.getUTCHours() % 12) * 30 + minutes / 2 - minutes * 6);
+  return (Math.min(difference, 360 - difference) * Math.PI) / 180;
 }
 
 /**
