@@ -92,8 +92,18 @@ function getFastestPromise(array) {
  *    });
  *
  */
-function chainPromises(/* array, action */) {
-  throw new Error('Not implemented');
+function chainPromises(array, action) {
+  const outcomes = array.map((promise) => Promise.resolve(promise).then(
+    (value) => ({ fulfilled: true, value }),
+    () => ({ fulfilled: false }),
+  ));
+  const result = outcomes.reduce((previous, outcome) => previous.then(async (accumulator) => {
+    const current = await outcome;
+    if (!current.fulfilled) return accumulator;
+    if (!accumulator.fulfilled) return current;
+    return { fulfilled: true, value: await action(accumulator.value, current.value) };
+  }), Promise.resolve({ fulfilled: false }));
+  return result.then(({ value }) => value);
 }
 
 module.exports = {
