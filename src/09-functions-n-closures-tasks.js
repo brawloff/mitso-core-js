@@ -141,8 +141,14 @@ function retry(func, attempts) {
  * cos(3.141592653589793) ends
  *
  */
-function logger(/* func, logFunc */) {
-  throw new Error('Not implemented');
+function logger(func, logFunc) {
+  return function logged(...args) {
+    const label = `${func.name}(${args.map((arg) => JSON.stringify(arg)).join(',')})`;
+    logFunc(`${label} starts`);
+    const result = func.apply(this, args);
+    logFunc(`${label} ends`);
+    return result;
+  };
 }
 
 /**
