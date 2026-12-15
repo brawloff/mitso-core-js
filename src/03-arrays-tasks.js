@@ -315,8 +315,9 @@ function getPositivesCount(arr) {
  *   [ 'nine','eight','nine','eight'] => [ 'eight','eight','nine','nine']
  *   [ 'one','one','one','zero' ]     => [ 'zero','one','one','one' ]
  */
-function sortDigitNamesByNumericOrder(/* arr */) {
-  throw new Error('Not implemented');
+function sortDigitNamesByNumericOrder(arr) {
+  const digits = 'zero one two three four five six seven eight nine'.split(' ');
+  return [...arr].sort((a, b) => digits.indexOf(a) - digits.indexOf(b));
 }
 
 /**
